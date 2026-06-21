@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel IoT Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-brand">
+      <div class="bar-logo"><b></b></div>
+      <div class="bar-name">
+        <h1>Sentinel IoT Twin</h1>
+        <span>MQTT telemetry · AI scoring · STOMP alerts</span>
+      </div>
+    </div>
+    <div class="bar-stats">
+      <div class="stat"><span class="stat-n" id="s-units">0</span><span class="stat-l">devices</span></div>
+      <div class="stat"><span class="stat-n alarm" id="s-alarm">0</span><span class="stat-l">alarms</span></div>
+      <div class="stat"><span class="stat-n" id="s-events">0</span><span class="stat-l">alerts</span></div>
+      <div class="conn" id="conn"><span class="conn-dot"></span><span id="conn-t">connecting</span></div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="scene">
+      <div class="scene-toolbar">
+        <form id="add-device-form" class="add-form">
+          <label for="device-id">Add device</label>
+          <input id="device-id" autocomplete="off" placeholder="m4" maxlength="24" />
+          <button type="submit">Add to MQTT stream</button>
+        </form>
+        <button id="reset-view" type="button">Rebuild view</button>
+      </div>
+
+      <svg id="twin" viewBox="0 0 1100 650" role="img" aria-label="Live IoT digital twin">
+        <defs>
+          <linearGradient id="g-floor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#e2e9f4"/></linearGradient>
+          <linearGradient id="g-mtop" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7f3"/></linearGradient>
+          <linearGradient id="g-mleft" x1="0" x2="1"><stop offset="0" stop-color="#ccd7e8"/><stop offset="1" stop-color="#b7c4d7"/></linearGradient>
+          <linearGradient id="g-mright" x1="0" x2="1"><stop offset="0" stop-color="#e2e9f4"/><stop offset="1" stop-color="#c8d3e5"/></linearGradient>
+          <linearGradient id="g-gtop" x1="0" x2="1"><stop offset="0" stop-color="#6d7dff"/><stop offset="1" stop-color="#4f63e0"/></linearGradient>
+          <linearGradient id="g-gleft" x1="0" x2="1"><stop offset="0" stop-color="#5366df"/><stop offset="1" stop-color="#4658c8"/></linearGradient>
+          <linearGradient id="g-gright" x1="0" x2="1"><stop offset="0" stop-color="#4153c8"/><stop offset="1" stop-color="#33429f"/></linearGradient>
+          <filter id="f-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/></filter>
+          <filter id="f-glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+      </svg>
+    </section>
+
+    <aside class="console">
+      <section class="panel protocol-map">
+        <h2>Live protocol path</h2>
+        <div class="pipe">
+          <span class="pipe-node">DEVICE</span><span class="pipe-arrow mqtt">MQTT</span>
+          <span class="pipe-node ai">AI GATEWAY</span><span class="pipe-arrow stomp">STOMP</span>
+          <span class="pipe-node">OPERATOR</span>
+        </div>
+        <p class="hint">Every reading produces MQTT trace entries. Only high anomaly scores produce STOMP alert frames.</p>
+      </section>
+
+      <section class="panel ai-panel">
+        <h2>AI scoring</h2>
+        <div class="ai-meter"><span id="ai-fill"></span></div>
+        <div class="ai-row"><span>Last score</span><b id="ai-score">--</b></div>
+        <div class="ai-row"><span>Threshold</span><b id="ai-threshold">--</b></div>
+        <div class="ai-row"><span>Decision</span><b id="ai-decision">waiting</b></div>
+      </section>
+
+      <section class="panel protocol-panel">
+        <div class="log-head"><span>Protocol trace</span><span id="trace-count">0</span></div>
+        <div class="trace-log" id="trace-log"></div>
+      </section>
+
+      <section class="panel alerts-panel">
+        <div class="log-head"><span>STOMP alerts</span><span class="log-count" id="log-count">0</span></div>
+        <div class="log" id="log"><p class="log-empty" id="log-empty">No alerts yet.<br/>Click a device to inject a fault.</p></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
